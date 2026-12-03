@@ -17,3 +17,35 @@ These are the talks from the [playlist](https://www.youtube.com/playlist?list=PL
 
 ---
 
+## .NET Runtime vNext: Memory Safety and Runtime Async
+
+---
+
+## Runtime Async
+
+- No IL state machines
+- No ValueTask
+- Near synchronous performance
+
+---
+
+```Csharp
+using System.Threading.Tasks;
+
+public class C {
+    public async void M() {
+        await Task.Delay(0);
+    }
+}
+```
+
+---
+
+![Compiler async](images/oldstyle.png)
+
+---
+
+![Runtime async](images/newstyle.png)
+
+---
+
