@@ -15,6 +15,8 @@ These are the talks from the [playlist](https://www.youtube.com/playlist?list=PL
 - [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10)
 - [Async Rx.NET](https://www.youtube.com/watch?v=OJl-hgGrQg8&list=PLJL9Ln_f6sGM&index=53)
 
+[Materials in this GH repo](https://github.com/dotnetConf/2026/tree/main/Technical)
+
 ---
 
 ## .NET Runtime vNext: Memory Safety and Runtime Async
@@ -23,7 +25,7 @@ The .NET Runtime is the source of many performance and security improvements tha
 
 ---
 
-## Ideas behind async changes
+### Ideas behind async changes
 
 - make async cheaper
 - don't require a source code change
@@ -32,7 +34,7 @@ The .NET Runtime is the source of many performance and security improvements tha
 
 ---
 
-## Runtime Async
+### Runtime Async
 
 - No IL state machines
 - No ValueTask
@@ -60,7 +62,7 @@ public class C {
 
 ---
 
-## Some measurements
+### Some measurements
 
 ![synchronous completion](images/asyncsynchronous.png)
 
@@ -68,7 +70,7 @@ public class C {
 
 ---
 
-## Making C# safer
+### Making C# safer
 
 Preview in .net 11 and defaults to safe compilation
 
@@ -84,13 +86,13 @@ Preview in .net 11 and defaults to safe compilation
 
 ---
 
-## Existing Enforcement
+### Existing Enforcement
 
 .NET enforces memory safety through compiler check, automatic memory management and safety-aware code generation.
 
 ---
 
-## Unsafe is a contract
+### Unsafe is a contract
 
 C# has escape hatches like P/Invoke and pointers.
 
@@ -155,7 +157,7 @@ ps: fields can be marked unsafe too
 
 ---
 
-## Unsafe in documentation
+### Unsafe in documentation
 
 ```csharp
 /// <safety>
@@ -166,7 +168,7 @@ ps: fields can be marked unsafe too
 
 ---
 
-## Unsafe expressions
+### Unsafe expressions
 
 ```csharp
 public static ulong ToUInt64(ReadOnlySpan<byte> value)
@@ -192,7 +194,7 @@ In .NET 11, the `dotnet` CLI is a native app - it's snappy, responsive, and flex
 
 ---
 
-## First - the numbers
+### First - the numbers
 
 ```mermaid
 %%{init: {"xyChart": {"height": 300}, "themeVariables": {"xyChart": {"plotColorPalette": "#999999, #3b1fe0"}}}}%%
@@ -206,7 +208,7 @@ xychart-beta horizontal
 
 ---
 
-## Efficiency compounds
+### Efficiency compounds
 
 ```mermaid
 %%{init: {"xyChart": {"height": 250}, "themeVariables": {"xyChart": {"plotColorPalette": "#999999, #3b1fe0"}}}}%%
@@ -223,7 +225,7 @@ xychart-beta horizontal
 
 ---
 
-## How it fits together
+### How it fits together
 
 ```mermaid
 flowchart LR
@@ -240,7 +242,7 @@ flowchart LR
 
 ---
 
-## Replacing what AOT can't do
+### Replacing what AOT can't do
 
 ```mermaid
 flowchart LR
@@ -256,7 +258,7 @@ flowchart LR
 
 ---
 
-## Areas that required work (AOT as a forcing function)
+### Areas that required work (AOT as a forcing function)
 
 - **NuGet**: AOT-safe protocol/model paths; isolate dynamic restore behavior.
 - **COM interop**: Built-in Windows COM uses runtime-generated IL stubs. Source-generated COM is an AOT-friendly option where supported.
@@ -266,13 +268,13 @@ And telemetry should not split because of the runtime path
 
 ---
 
-## Tooling avalable to understand the size
+### Tooling avalable to understand the size
 
 Sizoscope/Sizospy
 
 ---
 
-## Caring about size changes your design
+### Caring about size changes your design
 
 - XML parsing
 - Resource loading
@@ -282,6 +284,39 @@ Sizoscope/Sizospy
 
 ---
 
-## Testing is also hard
+### Testing is also hard
 
 ---
+
+## What’s New in Aspire for .NET Developers
+
+Last year, we told you that Aspire was for every developer - not just .NET developers. We've seen amazing adoption across all different languages, but of course, we have a special place in our heart for .NET. As we added new languages to Aspire, we challenged some of our early .NET-centric assumptions, and discovered a few ways to improve the experience we originally shipped. We're bringing some of these learnings back to the Aspire + .NET workflow, some which you can use today, and some coming very soon! Join Maddy and Damian from the Aspire team to learn how Aspire is better than ever for .NET
+
+---
+
+### Growth: ~50k to ~90k
+
+![Aspire growth](images/aspiregrowth.png)
+
+---
+
+### Orchestrating what?
+
+![Aspire growth](images/aspirewhat.png)
+
+---
+
+### What is Aspire today?
+
+![Today](images/whatisaspiretoday.png)
+
+---
+
+The deploy story is new and is extensible. AWS added AWS support for example.
+
+---
+
+![.NET at ts core](images/dotnetatcore.png)
+
+---
+
