@@ -81,3 +81,110 @@ Preview in .net 11 and defaults to safe compilation
 [Memory safety is the state of being protected from various software bugs and security vulnerabilities when dealing with memory access, such as buffer overflows and dangling pointers.](https://en.wikipedia.org/wiki/Memory_safety)
 
 ---
+
+## Existing Enforcement
+
+.NET enforces memory safety through compiler check, automatic memory management and safety-aware code generation.
+
+---
+
+## Unsafe is a contract
+
+C# has escape hatches like P/Invoke and pointers.
+
+UnsafeV2 lets you mark methods unsafe when requirements leak out
+
+```CSharp
+// Before
+public static string PtrToStringAnsi(IntPtr ptr, int len);
+
+// Now you have to opt-in
+public static unsafe string PtrToStringAnsi(IntPtr ptr, int len);
+```
+
+[If you use an escape hatch, let your callers know]
+
+---
+
+```mermaid
+flowchart RL
+    A["Unsafe member declares obligation"]
+    B["Caller is unable to discharge"]
+    C["Caller discharges obligations"]
+    D["Unsafe caller"]
+    E["Safe caller"]
+
+    B --> A
+    C --> A
+    D --> B
+    E --> C
+
+    classDef unsafe fill:#5599ff,stroke:#5599ff,color:#fff
+    classDef safe fill:#008000,stroke:#008000,color:#fff
+    class A,B,D unsafe
+    class C,E safe
+```
+
+---
+
+```Csharp
+// Safe API: valid buffer and bounded read
+public static string DecodeAnsi(
+    ReadOnlySpan<byte> bytes)
+{
+    if (bytes.IsEmpty)
+        return string.Empty;
+
+    unsafe
+    {
+        // Pin during the unmanaged read
+        fixed (byte* ptr = bytes)
+        {
+            return Marshal.PtrToStringAnsi(
+                (IntPtr)ptr, bytes.Length);
+        }
+    }
+}
+```
+
+---
+
+ps: fields can be marked unsafe too
+
+---
+
+## Unsafe in documentation
+
+```csharp
+/// <safety>
+/// Caller must pass sizeof(T) readable bytes containing
+/// a byte-convertible T.
+/// </safety>
+```
+
+---
+
+## Unsafe expressions
+
+```csharp
+public static ulong ToUInt64(ReadOnlySpan<byte> value)
+{
+    if (value.Length < sizeof(ulong))
+        ThrowHelper.ThrowArgumentOutOfRangeException(
+            ExceptionArgument.value);
+
+    return unsafe(Unsafe.ReadUnaligned<ulong>(
+        ref MemoryMarshal.GetReference(value)));
+}
+```
+
+---
+
+This is taking some of the Rust concepts and implementing them in C#. (Swift did the same thing)
+
+---
+
+## Moving dotnet Ahead (of Time)
+
+---
+
