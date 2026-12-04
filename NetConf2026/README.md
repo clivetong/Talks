@@ -21,6 +21,15 @@ These are the talks from the [playlist](https://www.youtube.com/playlist?list=PL
 
 ---
 
+## Ideas behind async changes
+
+- make async cheaper
+- don't require a source code change
+
+- think using a MemoryStream - async or not for my general purpose code
+
+---
+
 ## Runtime Async
 
 - No IL state machines
@@ -49,3 +58,26 @@ public class C {
 
 ---
 
+## Some measurements
+
+![synchronous completion](images/asyncsynchronous.png)
+
+![exceptions](images/asyncexceptions.png)
+
+---
+
+## Making C# safer
+
+Preview in .net 11 and defaults to safe compilation
+
+```XML
+<LangVersion>preview</LangVersion>
+<MemorySafetyRulesVersion>2</MemorySafetyRulesVersion>
+<AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+```
+
+---
+
+[Memory safety is the state of being protected from various software bugs and security vulnerabilities when dealing with memory access, such as buffer overflows and dangling pointers.](https://en.wikipedia.org/wiki/Memory_safety)
+
+---
