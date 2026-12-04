@@ -4,7 +4,7 @@
 
 ## What are we covering?
 
-We're going to look at four sessions from the recent .NET Conf 2026 - one on performance, one on Aspire (not ~~.NET~~ Aspire) and one on security - and point out some of the things I thought were interesting.
+We're going to look at four sessions from the recent .NET Conf 2026.
 
 ---
 
@@ -320,3 +320,127 @@ The deploy story is new and is extensible. AWS added AWS support for example.
 
 ---
 
+## Async Rx.NET
+
+Support for async/await in Rx.NET was first released in 2023, but has remained in preview since then, with very few changes. But this project is finally moving forward again. This session will show Async Rx.NET in action, and the work we are doing to make it ready for use.
+
+---
+
+### That is Async Rx?
+
+Rx.NET but async!
+
+- IObservable\<T\>
+  - no await so blocks threads
+
+- IAsyncObservable\<T\>
+  - forces async observables, schedulers, subjects, ...
+
+---
+
+### If you've not seen it before
+
+- IObservable\<T\> has one method:
+  - IDisposable Subscribe(IObserver<T> observer);
+  - Disposing the returned IDisposable unsubscribes.
+
+- The observer you pass in, IObserver<T>, has three methods:
+  - void OnNext(T value);        // a new item is pushed
+  - void OnError(Exception e);   // terminal: the sequence failed
+  - void OnCompleted();          // terminal: the sequence ended
+
+Operators such as Select, Where, Throttle and Merge come from the separate System.Reactive (Rx.NET) package, as extension methods on IObservable\<T\>. The interface itself doesn't include them.
+
+---
+
+- IAsyncObservable<T> also has one method, the async counterpart of Subscribe:
+  - ValueTask<IAsyncDisposable> SubscribeAsync(IAsyncObserver<T> observer);
+  - Disposing the result with await using or DisposeAsync() unsubscribes.
+
+- The observer, IAsyncObserver\<T\>, has three async methods:
+  - ValueTask OnNextAsync(T value);
+  - ValueTask OnErrorAsync(Exception error);
+  - ValueTask OnCompletedAsync();
+
+The observer can await inside each callback, so a slow consumer can apply backpressure to the producer. With IObservable<T>, OnNext is synchronous and can't do that.
+
+---
+
+### History
+
+Previously...
+
+- 2009: Rx.NET announced
+- 2011: Rx.NET v1 ships
+- 2012: C# 5 introduces async/await
+- You wait, time passes
+- 2017: AsyncRx.NET preview added in GitHub
+- You wait some more
+- 2023
+  - endjin takes over maintenance
+  - First preview published to NuGet
+
+---
+
+### Why nothing since 2023?
+
+- Team size (1, part time)
+- Rx 6, Rx 6.1, Documentation (introtorx.com), Rx 7
+
+But really
+
+No Test Suite!
+
+---
+
+### Shared Tests...eventually
+
+It took time
+
+- Initial attempt (2024)
+  - C# code generator
+  - Derive async tests from existing test suite
+  - Complex, buggy, incomplete, abandoned
+- Enter AI
+  - Prototyped multiple solutions
+  - Converted existing tests into shared suite
+  - (Existing Rx.NET suite retained for now)
+
+(Complicated process, blog post coming)
+
+---
+
+### AsyncRx.NET & .NET 11
+
+Runtime async
+
+- Targets
+  - netstandard2.0: .NET Framework and classic UWP
+  - netstandard2.1: anything with IAsyncEnumerable<T>
+  - net11.0: compiled with runtime-async=on
+- Significant impact on size
+  - netstandard2.1: 3.8MB
+  - net11.0: 1.8MB
+- Runtime performance benefits
+
+---
+
+### The Road to Release & Beyond
+
+(Still to do)
+
+- Non-preview release
+  - Finalize API surface area
+  - Resolve remaining design decisions
+  - Fix outstanding bugs
+  - Garner community feedback
+- Post-release
+  - Move under System.Reactive.sln
+  - System.Reactive.Async will ship as part of each Rx.NET release
+  - Retire old Rx.NET test suite
+
+---
+
+### Resources
+
+See [IntroToRx](https://introtorx.com/) and the [playground](https://introtorx.com/playground/)
