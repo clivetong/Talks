@@ -46,8 +46,9 @@ The .NET Runtime is the source of many performance and security improvements tha
 using System.Threading.Tasks;
 
 public class C {
-    public async void M() {
+    public async Task<int> M() {
         await Task.Delay(0);
+        return 42;
     }
 }
 ```
