@@ -10,12 +10,10 @@ We're going to look at four sessions from the recent .NET Conf 2026.
 
 These are the talks from the [playlist](https://www.youtube.com/playlist?list=PLJL9Ln_f6sGM):
 
-- [.NET Runtime vNext: Memory Safety and Runtime Async](https://www.youtube.com/watch?v=7udirOvQqLk&list=PLJL9Ln_f6sGM&index=15)
-- [Moving dotnet Ahead (of Time)!](https://www.youtube.com/watch?v=d_2bTXnJQqQ&list=PLJL9Ln_f6sGM&index=4)
-- [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10)
+- [.NET Runtime vNext: Memory Safety and Runtime Async](https://www.youtube.com/watch?v=7udirOvQqLk&list=PLJL9Ln_f6sGM&index=15) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK014)
+- [Moving dotnet Ahead (of Time)!](https://www.youtube.com/watch?v=d_2bTXnJQqQ&list=PLJL9Ln_f6sGM&index=4)  [(Materals)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK003)
+- [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK009) 
 - [Async Rx.NET](https://www.youtube.com/watch?v=OJl-hgGrQg8&list=PLJL9Ln_f6sGM&index=53)
-
-[Materials in this GH repo](https://github.com/dotnetConf/2026/tree/main/Technical)
 
 ---
 
@@ -68,6 +66,14 @@ public class C {
 ![synchronous completion](images/asyncsynchronous.png)
 
 ![exceptions](images/asyncexceptions.png)
+
+---
+
+### Other points
+
+- Nicer stack traces
+
+[See this artcle](https://blog.elmah.io/new-in-net-11-faster-asp-net-core-apis-with-runtime-async) and [this one](https://www.meziantou.net/runtime-async-benchmarks-dotnet-10-vs-dotnet-11.htm)
 
 ---
 
