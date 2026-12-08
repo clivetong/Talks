@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnablePreviewFeatures>true</EnablePreviewFeatures>
+    <!-- Flip with: dotnet run -p:RuntimeAsync=off -->
+    <RuntimeAsync Condition="'$(RuntimeAsync)' == ''">on</RuntimeAsync>
+    <!-- Features changes alone do not trigger a recompile; this constant does -->
+    <DefineConstants>$(DefineConstants);RUNTIME_ASYNC_$(RuntimeAsync)</DefineConstants>
+    <Features Condition="'$(RuntimeAsync)' == 'on'">$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+
+</Project>

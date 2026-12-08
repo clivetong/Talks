@@ -71,7 +71,8 @@ public class C {
 
 ### Other points
 
-- Nicer stack traces
+- less framework noise and cheaper resumes
+  - nicer stack traces
 
 [See this artcle](https://blog.elmah.io/new-in-net-11-faster-asp-net-core-apis-with-runtime-async) and [this one](https://www.meziantou.net/runtime-async-benchmarks-dotnet-10-vs-dotnet-11.htm)
 
