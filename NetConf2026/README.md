@@ -487,26 +487,30 @@ Rx.NET but async!
 ### If you've not seen it before
 
 - IObservable\<T\> has one method:
-  - IDisposable Subscribe(IObserver<T> observer);
+  - IDisposable Subscribe(IObserver\<T\> observer);
   - Disposing the returned IDisposable unsubscribes.
 
-- The observer you pass in, IObserver<T>, has three methods:
+- The observer you pass in, IObserver\<T\>, has three methods:
   - void OnNext(T value);        // a new item is pushed
   - void OnError(Exception e);   // terminal: the sequence failed
   - void OnCompleted();          // terminal: the sequence ended
+
+---
 
 Operators such as Select, Where, Throttle and Merge come from the separate System.Reactive (Rx.NET) package, as extension methods on IObservable\<T\>. The interface itself doesn't include them.
 
 ---
 
 - IAsyncObservable<T> also has one method, the async counterpart of Subscribe:
-  - ValueTask<IAsyncDisposable> SubscribeAsync(IAsyncObserver<T> observer);
+  - ValueTask\<IAsyncDisposable\> SubscribeAsync(IAsyncObserver\<T\> observer);
   - Disposing the result with await using or DisposeAsync() unsubscribes.
 
 - The observer, IAsyncObserver\<T\>, has three async methods:
   - ValueTask OnNextAsync(T value);
   - ValueTask OnErrorAsync(Exception error);
   - ValueTask OnCompletedAsync();
+
+---
 
 The observer can await inside each callback, so a slow consumer can apply backpressure to the producer. With IObservable<T>, OnNext is synchronous and can't do that.
 
@@ -604,7 +608,7 @@ Runtime async
 
 - Targets
   - netstandard2.0: .NET Framework and classic UWP
-  - netstandard2.1: anything with IAsyncEnumerable<T>
+  - netstandard2.1: anything with IAsyncEnumerable\<T\>
   - net11.0: compiled with runtime-async=on
 - Significant impact on size
   - netstandard2.1: 3.8MB
