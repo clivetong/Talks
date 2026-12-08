@@ -34,11 +34,13 @@ The .NET Runtime is the source of many performance and security improvements tha
 
 ### Runtime Async
 
-- No IL state machines
-- No ValueTask
-- Near synchronous performance
+- No IL state machines: the JIT generates the suspend/resume code
+- No need to hand-optimise with ValueTask
+- Near synchronous performance when an await completes synchronously (see measurements)
 
 ---
+
+Take this ordinary async method. The next two slides show what it compiles to.
 
 ```Csharp
 using System.Threading.Tasks;
@@ -58,6 +60,19 @@ public class C {
 ---
 
 ![Runtime async](images/newstyle.png)
+
+---
+
+### Turning it on (preview in .NET 11)
+
+```XML
+<EnablePreviewFeatures>true</EnablePreviewFeatures>
+<Features>$(Features);runtime-async=on</Features>
+```
+
+No source changes: the same `async`/`await` code compiles differently.
+
+See [`code/stacktraces`](code/stacktraces) for a project that flips it on and off.
 
 ---
 
@@ -121,6 +136,8 @@ public static unsafe string PtrToStringAnsi(IntPtr ptr, int len);
 
 ---
 
+An unsafe member declares an obligation. Each caller either passes it on (and becomes unsafe itself) or discharges it by checking (and stays safe).
+
 ```mermaid
 flowchart RL
     A["Unsafe member declares obligation"]
@@ -143,13 +160,15 @@ flowchart RL
 ---
 
 ```Csharp
-// Safe API: valid buffer and bounded read
+// Safe API: the caller can't get this wrong, because we discharge the
+// obligation ourselves: valid buffer and bounded read
 public static string DecodeAnsi(
     ReadOnlySpan<byte> bytes)
 {
     if (bytes.IsEmpty)
         return string.Empty;
 
+    // The unsafe block says: "I have met the obligations of the call below"
     unsafe
     {
         // Pin during the unmanaged read
