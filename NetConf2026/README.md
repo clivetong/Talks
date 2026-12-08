@@ -63,6 +63,14 @@ public class C {
 
 ---
 
+### Links
+
+- [Async calling convention](https://github.com/dotnet/runtime/blob/main/docs/design/specs/runtime-async.md)
+- [Public Api](https://github.com/dotnet/runtime/issues/114310)
+- [Details of the extra argument](https://medium.com/@skyake/how-fast-is-net-11-runtime-async-b9c821529cd5)
+
+---
+
 ### Turning it on (preview in .NET 11)
 
 ```XML
