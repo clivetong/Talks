@@ -92,6 +92,10 @@ See [`code/stacktraces`](code/stacktraces) for a project that flips it on and of
   - note: `Exception.StackTrace` already looks the same in both modes
   - demo: `code/stacktraces` (`dotnet run` vs `dotnet run -p:RuntimeAsync=off`)
 
+---
+
+### More info
+
 [See this article](https://blog.elmah.io/new-in-net-11-faster-asp-net-core-apis-with-runtime-async) and [this one](https://www.meziantou.net/runtime-async-benchmarks-dotnet-10-vs-dotnet-11.htm)
 
 ---
