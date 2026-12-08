@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Segoe UI,Arial,sans-serif"><rect width="800" height="360" fill="#1b1b2f"/><text x="40" y="36" font-size="24" font-weight="bold" fill="#fff">Reading a marble diagram</text><line x1="40" y1="110" x2="450" y2="110" stroke="#8888aa" stroke-width="3"/>
+<polygon points="450,102 466,110 450,118" fill="#8888aa"/>
+<circle cx="110" cy="110" r="20" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+<text x="110" y="116" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">1</text>
+<circle cx="210" cy="110" r="20" fill="#f5a623" stroke="#fff" stroke-width="2"/>
+<text x="210" y="116" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">2</text>
+<circle cx="310" cy="110" r="20" fill="#10b981" stroke="#fff" stroke-width="2"/>
+<text x="310" y="116" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">3</text>
+<line x1="410" y1="88" x2="410" y2="132" stroke="#dddddd" stroke-width="4"/>
+<text x="40" y="78" font-size="15" fill="#8888aa">a sequence over time</text><text x="110" y="160" text-anchor="middle" font-size="15" fill="#dddddd">OnNext(1)</text><text x="410" y="160" text-anchor="middle" font-size="15" fill="#dddddd">OnCompleted</text><line x1="40" y1="240" x2="350" y2="240" stroke="#8888aa" stroke-width="3"/>
+<polygon points="350,232 366,240 350,248" fill="#8888aa"/>
+<circle cx="110" cy="240" r="20" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+<text x="110" y="246" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">1</text>
+<circle cx="210" cy="240" r="20" fill="#f5a623" stroke="#fff" stroke-width="2"/>
+<text x="210" y="246" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">2</text>
+<path d="M296,226 L324,254 M324,226 L296,254" stroke="#ef4444" stroke-width="5"/>
+<text x="40" y="208" font-size="15" fill="#8888aa">a sequence that fails</text><text x="310" y="290" text-anchor="middle" font-size="15" fill="#dddddd">OnError(ex)</text><text x="400.0" y="335" text-anchor="middle" font-size="16" fill="#8888aa">Time flows left to right. Each marble is a value pushed to the observer.</text></svg>

@@ -455,6 +455,48 @@ The observer can await inside each callback, so a slow consumer can apply backpr
 
 ---
 
+### Marble diagrams: how to read them
+
+![Reading a marble diagram](images/rx-marble-legend.svg)
+
+---
+
+### Select: transform each value
+
+![Select](images/rx-marble-select.svg)
+
+---
+
+### SelectMany: one value becomes many
+
+![SelectMany](images/rx-marble-selectmany.svg)
+
+---
+
+### Where: filter values
+
+![Where](images/rx-marble-where.svg)
+
+---
+
+### Merge: combine sequences
+
+![Merge](images/rx-marble-merge.svg)
+
+---
+
+### Throttle: wait for quiet
+
+![Throttle](images/rx-marble-throttle.svg)
+
+---
+
+### Async Rx: the observer can await
+
+![Async observer backpressure](images/rx-marble-async.svg)
+
+---
+
 ### History
 
 Previously...
@@ -487,7 +529,7 @@ No Test Suite!
 It took time
 
 - Initial attempt (2024)
-  - C# code generator
+  - [C# code generator](https://d365hub.com/Posts/Details/4c2b597d-b54b-4723-b19c-863f4937227b/c-source-generators-boost-productivity-in-the-rxnet-repo)
   - Derive async tests from existing test suite
   - Complex, buggy, incomplete, abandoned
 - Enter AI

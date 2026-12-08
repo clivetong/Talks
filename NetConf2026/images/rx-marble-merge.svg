@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Segoe UI,Arial,sans-serif"><rect width="800" height="360" fill="#1b1b2f"/><text x="40" y="36" font-size="24" font-weight="bold" fill="#fff">Merge</text><line x1="40" y1="100" x2="600" y2="100" stroke="#8888aa" stroke-width="3"/>
+<polygon points="600,92 616,100 600,108" fill="#8888aa"/>
+<circle cx="110" cy="100" r="20" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+<text x="110" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">a</text>
+<circle cx="260" cy="100" r="20" fill="#f5a623" stroke="#fff" stroke-width="2"/>
+<text x="260" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">b</text>
+<circle cx="410" cy="100" r="20" fill="#10b981" stroke="#fff" stroke-width="2"/>
+<text x="410" y="106" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">c</text>
+<line x1="560" y1="78" x2="560" y2="122" stroke="#dddddd" stroke-width="4"/>
+<text x="40" y="68" font-size="15" fill="#8888aa">first</text><line x1="40" y1="180" x2="550" y2="180" stroke="#8888aa" stroke-width="3"/>
+<polygon points="550,172 566,180 550,188" fill="#8888aa"/>
+<circle cx="160" cy="180" r="20" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+<text x="160" y="186" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">d</text>
+<circle cx="310" cy="180" r="20" fill="#a78bfa" stroke="#fff" stroke-width="2"/>
+<text x="310" y="186" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">e</text>
+<line x1="510" y1="158" x2="510" y2="202" stroke="#dddddd" stroke-width="4"/>
+<text x="40" y="148" font-size="15" fill="#8888aa">second</text><rect x="40" y="220" width="720" height="44" rx="8" fill="#2a2a3a" stroke="#3b1fe0" stroke-width="2"/><text x="400.0" y="249" text-anchor="middle" font-size="20" font-family="Consolas,monospace" fill="#dddddd">first.Merge(second)</text><line x1="40" y1="320" x2="600" y2="320" stroke="#8888aa" stroke-width="3"/>
+<polygon points="600,312 616,320 600,328" fill="#8888aa"/>
+<circle cx="110" cy="320" r="20" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+<text x="110" y="326" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">a</text>
+<circle cx="160" cy="320" r="20" fill="#ec4899" stroke="#fff" stroke-width="2"/>
+<text x="160" y="326" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">d</text>
+<circle cx="260" cy="320" r="20" fill="#f5a623" stroke="#fff" stroke-width="2"/>
+<text x="260" y="326" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">b</text>
+<circle cx="310" cy="320" r="20" fill="#a78bfa" stroke="#fff" stroke-width="2"/>
+<text x="310" y="326" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">e</text>
+<circle cx="410" cy="320" r="20" fill="#10b981" stroke="#fff" stroke-width="2"/>
+<text x="410" y="326" text-anchor="middle" font-size="17" font-weight="bold" fill="#fff">c</text>
+<line x1="560" y1="298" x2="560" y2="342" stroke="#dddddd" stroke-width="4"/>
+<text x="40" y="288" font-size="15" fill="#8888aa">result (completes when both complete)</text></svg>
