@@ -357,7 +357,7 @@ And telemetry should not split because of the runtime path
 - Resource loading
 
 - Builder patterns - hard to analyze and trim
-- Runtime capability checks
+- Runtime capability checks - use feature switches
 
 ---
 
@@ -374,6 +374,14 @@ flowchart TB
     classDef step fill:#2a2a3a,stroke:#3b1fe0,color:#ddd
     class A,B,C step
 ```
+
+---
+
+### Native AOT pays off beyond startup time
+
+- **Performance**: short operations stop paying the full managed CLI startup cost.
+- **Architecture**: host context and command boundaries become explicit and testable.
+- **Flexibility**: the managed path preserves extensibility while native coverage grows.
 
 ---
 
@@ -397,15 +405,29 @@ Last year, we told you that Aspire was for every developer - not just .NET devel
 
 ### What is Aspire today?
 
+Agent-first tool for composing, running, observing and deploying distributed apps.
+
 ![Today](images/whatisaspiretoday.png)
 
 ---
 
-The deploy story is new and is extensible. AWS added AWS support for example.
+The [deploy story](https://aspire.dev/deployment/deploy-with-aspire/) is new and is extensible. AWS added AWS support for example.
+
+- Azure Container Apps (`aspire deploy`)
+- Docker Compose (`aspire publish`)
+  - SSH to a Docker host: [aspire-ssh-deploy](https://github.com/davidfowl/aspire-ssh-deploy) (David Fowler)
+- Kubernetes (manifests)
+- Plus community and vendor integrations, like AWS
+
+See also the [Aspire deployment overview](https://learn.microsoft.com/dotnet/aspire/deployment/overview).
 
 ---
 
 ![.NET at ts core](images/dotnetatcore.png)
+
+---
+
+The rest of the session is a long demo - go and watch that!
 
 ---
 
