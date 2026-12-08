@@ -130,11 +130,38 @@ Preview in .net 11 and defaults to safe compilation
 
 ---
 
+```csharp
+// Compiler rejects reads of uninitialized memory
+int count;
+Console.WriteLine(count); // error CS0165
+
+// Casts are checked - no reinterpreting memory
+object o = "text";
+var stream = (Stream)o; // InvalidCastException
+
+// GC reclaims unreachable objects
+var names = new List<string>();
+names = null;
+
+// C# has automatic bounds checking
+// JIT eliminates provably redundant bounds checks
+static int Sum(int[] nums)
+{
+    int sum = 0;
+    for (int i = 0; i < nums.Length; i++)
+        sum += nums[i];
+    return sum;
+}
+```
+
+---
+
 ### Unsafe is a contract
 
-C# has escape hatches like P/Invoke and pointers.
+Method-level unsafe marks a member as requires-unsafe.
 
-UnsafeV2 lets you mark methods unsafe when requirements leak out
+- C# has escape hatches like P/Invoke and pointers.
+- UnsafeV2 lets you mark methods unsafe when requirements leak out
 
 ```CSharp
 // Before
