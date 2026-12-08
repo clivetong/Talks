@@ -11,7 +11,7 @@ We're going to look at four sessions from the recent .NET Conf 2026.
 These are the talks from the [playlist](https://www.youtube.com/playlist?list=PLJL9Ln_f6sGM):
 
 - [.NET Runtime vNext: Memory Safety and Runtime Async](https://www.youtube.com/watch?v=7udirOvQqLk&list=PLJL9Ln_f6sGM&index=15) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK014)
-- [Moving dotnet Ahead (of Time)!](https://www.youtube.com/watch?v=d_2bTXnJQqQ&list=PLJL9Ln_f6sGM&index=4)  [(Materals)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK003)
+- [Moving dotnet Ahead (of Time)!](https://www.youtube.com/watch?v=d_2bTXnJQqQ&list=PLJL9Ln_f6sGM&index=4)  [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK003)
 - [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK009) 
 - [Async Rx.NET](https://www.youtube.com/watch?v=OJl-hgGrQg8&list=PLJL9Ln_f6sGM&index=53)
 
@@ -72,9 +72,12 @@ public class C {
 ### Other points
 
 - less framework noise and cheaper resumes
-  - nicer stack traces
+- cleaner *live* stacks (debugger, dumps, profilers, `Environment.StackTrace`)
+  - no `ExecutionContext.RunInternal` or `AsyncStateMachineBox.MoveNext` frames on each resume
+  - note: `Exception.StackTrace` already looks the same in both modes
+  - demo: `code/stacktraces` (`dotnet run` vs `dotnet run -p:RuntimeAsync=off`)
 
-[See this artcle](https://blog.elmah.io/new-in-net-11-faster-asp-net-core-apis-with-runtime-async) and [this one](https://www.meziantou.net/runtime-async-benchmarks-dotnet-10-vs-dotnet-11.htm)
+[See this article](https://blog.elmah.io/new-in-net-11-faster-asp-net-core-apis-with-runtime-async) and [this one](https://www.meziantou.net/runtime-async-benchmarks-dotnet-10-vs-dotnet-11.htm)
 
 ---
 
@@ -158,8 +161,6 @@ public static string DecodeAnsi(
     }
 }
 ```
-
----
 
 ps: fields can be marked unsafe too
 
@@ -276,7 +277,7 @@ And telemetry should not split because of the runtime path
 
 ---
 
-### Tooling avalable to understand the size
+### Tooling available to understand the size
 
 Sizoscope/Sizospy
 
@@ -334,7 +335,7 @@ Support for async/await in Rx.NET was first released in 2023, but has remained i
 
 ---
 
-### That is Async Rx?
+### What is Async Rx?
 
 Rx.NET but async!
 
