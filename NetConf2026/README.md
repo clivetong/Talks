@@ -12,7 +12,7 @@ These are the talks from the [playlist](https://www.youtube.com/playlist?list=PL
 
 - [.NET Runtime vNext: Memory Safety and Runtime Async](https://www.youtube.com/watch?v=7udirOvQqLk&list=PLJL9Ln_f6sGM&index=15) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK014)
 - [Moving dotnet Ahead (of Time)!](https://www.youtube.com/watch?v=d_2bTXnJQqQ&list=PLJL9Ln_f6sGM&index=4)  [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK003)
-- [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK009) 
+- [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK009)
 - [Async Rx.NET](https://www.youtube.com/watch?v=OJl-hgGrQg8&list=PLJL9Ln_f6sGM&index=53)
 
 ---
@@ -226,7 +226,22 @@ In .NET 11, the `dotnet` CLI is a native app - it's snappy, responsive, and flex
 
 ---
 
-### First - the numbers
+### CLI usage goes to 11
+
+```mermaid
+%%{init: {"themeVariables": {"xyChart": {"plotColorPalette": "#00b4cc"}}}}%%
+xychart-beta
+    title "CLI usage (relative, read off the chart)"
+    x-axis ["Jan 22", "Apr 22", "Jul 22", "Jan 23", "Apr 23", "Jul 23", "Jan 24", "Apr 24", "Jul 24", "Jan 25", "Apr 25", "Jul 25", "Jan 26", "May 26", "Sep 26"]
+    y-axis "relative usage" 0 --> 100
+    line [9, 13, 18, 20, 16, 23, 23, 26, 26, 23, 30, 56, 56, 69, 100]
+```
+
+Roughly flat for three years, then a steep climb from 2025.
+
+---
+
+### Some numbers
 
 ```mermaid
 %%{init: {"xyChart": {"height": 300}, "themeVariables": {"xyChart": {"plotColorPalette": "#999999, #3b1fe0"}}}}%%
@@ -257,6 +272,34 @@ xychart-beta horizontal
 
 ---
 
+### What runs native today, and what's next
+
+```mermaid
+flowchart LR
+    subgraph NOW["Use now"]
+        direction TB
+        N1["<b>Built-in diagnostics</b><br/>--version · --info · SDK checks"]
+        N2["<b>Solution commands</b><br/>sln list · sln migrate · sln remove"]
+        N3["<b>Tool management</b><br/>local list · run · uninstall · search"]
+        N4["<b>External command launch</b><br/>from PATH · global and local tools · SDK built-in commands"]
+        N5["<b>More bounded cases</b><br/>cached file-based app run · MTP test --no-build"]
+    end
+    subgraph NEXT["Future milestones"]
+        direction TB
+        F1["<b>Build-related commands</b>"]
+        F2["<b>Tool installation and restore</b>"]
+        F3["<b>dotnet new</b>"]
+    end
+    NOW --> NEXT
+
+    classDef now fill:#2a2a3a,stroke:#3b1fe0,color:#ddd
+    classDef next fill:#2a2a3a,stroke:#f5a623,color:#ddd
+    class N1,N2,N3,N4,N5 now
+    class F1,F2,F3 next
+```
+
+---
+
 ### How it fits together
 
 ```mermaid
@@ -271,6 +314,8 @@ flowchart LR
     classDef aot fill:#3b1fe0,stroke:#3b1fe0,color:#fff
     class B aot
 ```
+
+[Andrew Lock's muxer article](https://andrewlock.net/exploring-the-dotnet-boot-process-via-host-tracing/)
 
 ---
 
@@ -302,11 +347,11 @@ And telemetry should not split because of the runtime path
 
 ### Tooling available to understand the size
 
-Sizoscope/Sizospy
+[Sizoscope](https://github.com/MichalStrehovsky/sizoscope)/Sizospy
 
 ---
 
-### Caring about size changes your design
+### Caring about size changes in your design
 
 - XML parsing
 - Resource loading
@@ -317,6 +362,18 @@ Sizoscope/Sizospy
 ---
 
 ### Testing is also hard
+
+```mermaid
+flowchart TB
+    A["<b>1. Build</b><br/>Compile the library and publish native artifacts for the target RID"]
+    B["<b>2. Deployment</b><br/>Run through the muxer and test native dispatch plus managed bridge"]
+    C["<b>3. Parity</b><br/>Parity in managed and unmanaged modes"]
+
+    A --> B --> C
+
+    classDef step fill:#2a2a3a,stroke:#3b1fe0,color:#ddd
+    class A,B,C step
+```
 
 ---
 
