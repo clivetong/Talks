@@ -26,9 +26,9 @@ The .NET Runtime is the source of many performance and security improvements tha
 ### Ideas behind async changes
 
 - make async cheaper
-- don't require a source code change
-
-- think using a MemoryStream - async or not for my general purpose code
+  - don't require a source code change
+- think using a MemoryStream 
+  - async or not for my general purpose code
 
 ---
 
