@@ -12,7 +12,7 @@ These are the talks from the [playlist](https://www.youtube.com/playlist?list=PL
 
 - [.NET Runtime vNext: Memory Safety and Runtime Async](https://www.youtube.com/watch?v=7udirOvQqLk&list=PLJL9Ln_f6sGM&index=15) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK014)
 - [Moving dotnet Ahead (of Time)!](https://www.youtube.com/watch?v=d_2bTXnJQqQ&list=PLJL9Ln_f6sGM&index=4)  [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK003)
-- [What’s New in Aspire for .NET Developers (and aspire in general)](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK009)
+- [What’s New in Aspire for .NET Developers](https://www.youtube.com/watch?v=wVq9fIXsVWE&list=PLJL9Ln_f6sGM&index=10) [(Materials)](https://github.com/dotnetConf/2026/tree/main/Technical/BRK009)
 - [Async Rx.NET](https://www.youtube.com/watch?v=OJl-hgGrQg8&list=PLJL9Ln_f6sGM&index=53)
 
 ---
