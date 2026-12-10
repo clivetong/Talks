@@ -142,7 +142,7 @@ public class C
 00007FFBFA1102A0 00007ffbfa1204a8    JIT 0000000000000009 C.()
 ```
 
-The code for the C.Main are [here](assembly/main1.txt) and [here](assembly/main2.txt).
+The code for the C.Main are [external called](assembly/main1.txt) and [internal called](assembly/main2.txt).
 
 ---
 
