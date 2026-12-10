@@ -1,0 +1,118 @@
+0:000> !U /d 00007ffbf9f53700
+Normal JIT generated code
+C.Main()
+ilAddr is 000001F54A8C2050 pImport is 000001A4E0BE8950
+Begin 00007FFBF9F53700, size 187
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 6:
+>>> 00007ffb`f9f53700 55              push    rbp
+00007ffb`f9f53701 4881ec80000000  sub     rsp,80h
+00007ffb`f9f53708 488dac2480000000 lea     rbp,[rsp+80h]
+00007ffb`f9f53710 33c0            xor     eax,eax
+00007ffb`f9f53712 488945b8        mov     qword ptr [rbp-48h],rax
+00007ffb`f9f53716 c5d857e4        vxorps  xmm4,xmm4,xmm4
+00007ffb`f9f5371a 62f17e487f65ff  vmovdqu32 zmmword ptr [rbp-40h],zmm4
+00007ffb`f9f53721 48894d10        mov     qword ptr [rbp+10h],rcx
+00007ffb`f9f53725 48837d1000      cmp     qword ptr [rbp+10h],0
+00007ffb`f9f5372a 0f8515010000    jne     ConsoleApp2!C.Main+0x145 (00007ffb`f9f53845)
+00007ffb`f9f53730 833d41b41b0000  cmp     dword ptr [00007ffb`fa10eb78],0
+00007ffb`f9f53737 7405            je      ConsoleApp2!C.Main+0x3e (00007ffb`f9f5373e)
+00007ffb`f9f53739 e892f9d65f      call    coreclr!JIT_DbgIsJustMyCode (00007ffc`59cc30d0)
+00007ffb`f9f5373e 4c8d45e0        lea     r8,[rbp-20h]
+00007ffb`f9f53742 488d4df0        lea     rcx,[rbp-10h]
+00007ffb`f9f53746 488d55e8        lea     rdx,[rbp-18h]
+00007ffb`f9f5374a ff15880c1c00    call    qword ptr [Prestub (00007ffb`fa1143d8)] (System.Runtime.CompilerServices.AsyncHelpers.CaptureContexts(System.Threading.Thread ByRef, System.Threading.ExecutionContext ByRef, System.Threading.SynchronizationContext ByRef), mdToken: 00000000060080C1)
+00007ffb`f9f53750 90              nop
+00007ffb`f9f53751 90              nop
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 7:
+00007ffb`f9f53752 48b9c80412fafb7f0000 mov rcx,7FFBFA1204C8h (MT: C)
+00007ffb`f9f5375c e83feebc5f      call    coreclr!RhpNewFast (00007ffc`59b225a0)
+00007ffb`f9f53761 488945d0        mov     qword ptr [rbp-30h],rax
+00007ffb`f9f53765 488b4dd0        mov     rcx,qword ptr [rbp-30h]
+00007ffb`f9f53769 ff15810c1c00    call    qword ptr [Prestub (00007ffb`fa1143f0)] (C..ctor(), mdToken: 0000000006000003)
+00007ffb`f9f5376f 488b45d0        mov     rax,qword ptr [rbp-30h]
+00007ffb`f9f53773 488945d8        mov     qword ptr [rbp-28h],rax
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 8:
+00007ffb`f9f53777 488b4dd8        mov     rcx,qword ptr [rbp-28h]
+00007ffb`f9f5377b 33d2            xor     edx,edx
+00007ffb`f9f5377d 3909            cmp     dword ptr [rcx],ecx
+00007ffb`f9f5377f ff15830c1c00    call    qword ptr [Prestub (00007ffb`fa114408)] (C.M(), mdToken: 0000000006000002)
+00007ffb`f9f53785 8945cc          mov     dword ptr [rbp-34h],eax
+00007ffb`f9f53788 48894dc0        mov     qword ptr [rbp-40h],rcx
+00007ffb`f9f5378c 48837dc000      cmp     qword ptr [rbp-40h],0
+00007ffb`f9f53791 7522            jne     ConsoleApp2!C.Main+0xb5 (00007ffb`f9f537b5)
+00007ffb`f9f53793 90              nop
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 9:
+00007ffb`f9f53794 90              nop
+00007ffb`f9f53795 8b4df8          mov     ecx,dword ptr [rbp-8]
+00007ffb`f9f53798 488b55f0        mov     rdx,qword ptr [rbp-10h]
+00007ffb`f9f5379c 4c8b45e8        mov     r8,qword ptr [rbp-18h]
+00007ffb`f9f537a0 4c8b4de0        mov     r9,qword ptr [rbp-20h]
+00007ffb`f9f537a4 ff15760c1c00    call    qword ptr [Prestub (00007ffb`fa114420)] (System.Runtime.CompilerServices.AsyncHelpers.RestoreContexts(Boolean, System.Threading.Thread, System.Threading.ExecutionContext, System.Threading.SynchronizationContext))
+00007ffb`f9f537aa 33c9            xor     ecx,ecx
+00007ffb`f9f537ac 4881c480000000  add     rsp,80h
+00007ffb`f9f537b3 5d              pop     rbp
+00007ffb`f9f537b4 c3              ret
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 8:
+00007ffb`f9f537b5 488b4dc0        mov     rcx,qword ptr [rbp-40h]
+00007ffb`f9f537b9 48ba605312fafb7f0000 mov rdx,7FFBFA125360h (MT: Continuation_32_0_2_24_1)
+00007ffb`f9f537c3 ff15df20faff    call    qword ptr [Prestub (00007ffb`f9ef58a8)] (System.Runtime.CompilerServices.AsyncHelpers.AllocContinuation(System.Runtime.CompilerServices.Continuation, System.Runtime.CompilerServices.MethodTable*))
+00007ffb`f9f537c9 488945b8        mov     qword ptr [rbp-48h],rax
+00007ffb`f9f537cd 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f537d1 488d0db0000000  lea     rcx,[ConsoleApp2!C.Main()+0x188 (00007ffb`f9f53888)]
+00007ffb`f9f537d8 48894810        mov     qword ptr [rax+10h],rcx
+00007ffb`f9f537dc 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f537e0 33c9            xor     ecx,ecx
+00007ffb`f9f537e2 89481c          mov     dword ptr [rax+1Ch],ecx
+00007ffb`f9f537e5 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f537e9 c7401890180000  mov     dword ptr [rax+18h],1890h
+00007ffb`f9f537f0 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f537f4 488d4838        lea     rcx,[rax+38h]
+00007ffb`f9f537f8 488b55d8        mov     rdx,qword ptr [rbp-28h]
+00007ffb`f9f537fc e80fc8ecff      call    JIT_WriteBarrier (00007ffb`f9e20010)
+00007ffb`f9f53801 488b45e8        mov     rax,qword ptr [rbp-18h]
+00007ffb`f9f53805 4889442420      mov     qword ptr [rsp+20h],rax
+00007ffb`f9f5380a 488b45e0        mov     rax,qword ptr [rbp-20h]
+00007ffb`f9f5380e 4889442428      mov     qword ptr [rsp+28h],rax
+00007ffb`f9f53813 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f53817 488d4828        lea     rcx,[rax+28h]
+00007ffb`f9f5381b 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f5381f 488d5018        lea     rdx,[rax+18h]
+00007ffb`f9f53823 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f53827 4c8d4020        lea     r8,[rax+20h]
+00007ffb`f9f5382b 448b4df8        mov     r9d,dword ptr [rbp-8]
+00007ffb`f9f5382f ff15030c1c00    call    qword ptr [Prestub (00007ffb`fa114438)] (System.Runtime.CompilerServices.AsyncHelpers.FinishSuspensionWithContinuationContext(System.Object ByRef, System.Runtime.CompilerServices.ContinuationFlags ByRef, System.Threading.ExecutionContext ByRef, Boolean, System.Threading.ExecutionContext, System.Threading.SynchronizationContext))
+00007ffb`f9f53835 488b45b8        mov     rax,qword ptr [rbp-48h]
+00007ffb`f9f53839 488bc8          mov     rcx,rax
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 9:
+00007ffb`f9f5383c 4881c480000000  add     rsp,80h
+00007ffb`f9f53843 5d              pop     rbp
+00007ffb`f9f53844 c3              ret
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 8:
+00007ffb`f9f53845 488b4510        mov     rax,qword ptr [rbp+10h]
+00007ffb`f9f53849 488b4038        mov     rax,qword ptr [rax+38h]
+00007ffb`f9f5384d 488945d8        mov     qword ptr [rbp-28h],rax
+00007ffb`f9f53851 48c745f801000000 mov     qword ptr [rbp-8],1
+00007ffb`f9f53859 488b4510        mov     rax,qword ptr [rbp+10h]
+00007ffb`f9f5385d 8b4030          mov     eax,dword ptr [rax+30h]
+00007ffb`f9f53860 8945cc          mov     dword ptr [rbp-34h],eax
+00007ffb`f9f53863 e92bffffff      jmp     ConsoleApp2!C.Main+0x93 (00007ffb`f9f53793)
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 6:
+00007ffb`f9f53868 4883ec38        sub     rsp,38h
+00007ffb`f9f5386c 8b4df8          mov     ecx,dword ptr [rbp-8]
+00007ffb`f9f5386f 488b55f0        mov     rdx,qword ptr [rbp-10h]
+00007ffb`f9f53873 4c8b45e8        mov     r8,qword ptr [rbp-18h]
+00007ffb`f9f53877 4c8b4de0        mov     r9,qword ptr [rbp-20h]
+00007ffb`f9f5387b ff159f0b1c00    call    qword ptr [Prestub (00007ffb`fa114420)] (System.Runtime.CompilerServices.AsyncHelpers.RestoreContexts(Boolean, System.Threading.Thread, System.Threading.ExecutionContext, System.Threading.SynchronizationContext))
+00007ffb`f9f53881 90              nop
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 9:
+00007ffb`f9f53882 4883c438        add     rsp,38h
+00007ffb`f9f53886 c3              ret

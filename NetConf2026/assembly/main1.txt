@@ -1,0 +1,64 @@
+0:000> !U /d 00007ffbf9f535f0
+Normal JIT generated code
+C.Main()
+ilAddr is 000001F54A8C2050 pImport is 000001A4E0BE9370
+Begin 00007FFBF9F535F0, size d8
+
+C:\Users\clive.tong\source\repos\ConsoleApp2\ConsoleApp2\Program.cs @ 6:
+>>> 00007ffb`f9f535f0 55              push    rbp
+00007ffb`f9f535f1 57              push    rdi
+00007ffb`f9f535f2 4881ec88000000  sub     rsp,88h
+00007ffb`f9f535f9 488dac2490000000 lea     rbp,[rsp+90h]
+00007ffb`f9f53601 33c0            xor     eax,eax
+00007ffb`f9f53603 48894598        mov     qword ptr [rbp-68h],rax
+00007ffb`f9f53607 c5d857e4        vxorps  xmm4,xmm4,xmm4
+00007ffb`f9f5360b 62f17e487fa5a0ffffff vmovdqu32 zmmword ptr [rbp-60h],zmm4
+00007ffb`f9f53615 c5f97f65e0      vmovdqa xmmword ptr [rbp-20h],xmm4
+00007ffb`f9f5361a 488945f0        mov     qword ptr [rbp-10h],rax
+00007ffb`f9f5361e b903000000      mov     ecx,3
+00007ffb`f9f53623 ff15d70c1c00    call    qword ptr [Prestub (00007ffb`fa114300)] (System.Runtime.CompilerServices.StaticsHelpers.GetOptimizedGCThreadStaticBase(Int32), mdToken: 000000000600827F)
+00007ffb`f9f53629 488b4010        mov     rax,qword ptr [rax+10h]
+00007ffb`f9f5362d 4883c008        add     rax,8
+00007ffb`f9f53631 488945a0        mov     qword ptr [rbp-60h],rax
+00007ffb`f9f53635 488d55a8        lea     rdx,[rbp-58h]
+00007ffb`f9f53639 488b4da0        mov     rcx,qword ptr [rbp-60h]
+00007ffb`f9f5363d ff15d50c1c00    call    qword ptr [Prestub (00007ffb`fa114318)] (System.Runtime.CompilerServices.AsyncHelpers+RuntimeAsyncAwaitState.Push(RuntimeAsyncStackState*), mdToken: 00000000060080DF)
+00007ffb`f9f53643 90              nop
+00007ffb`f9f53644 90              nop
+00007ffb`f9f53645 33c9            xor     ecx,ecx
+00007ffb`f9f53647 ff15e30c1c00    call    qword ptr [Prestub (00007ffb`fa114330)] (C.Main(), mdToken: 0000000006000001)
+00007ffb`f9f5364d 4885c9          test    rcx,rcx
+00007ffb`f9f53650 7402            je      ConsoleApp2!C.Main+0x64 (00007ffb`f9f53654)
+00007ffb`f9f53652 eb0e            jmp     ConsoleApp2!C.Main+0x72 (00007ffb`f9f53662)
+00007ffb`f9f53654 ff15ee0c1c00    call    qword ptr [Prestub (00007ffb`fa114348)] (System.Threading.Tasks.Task.get_CompletedTask())
+00007ffb`f9f5365a 488945f0        mov     qword ptr [rbp-10h],rax
+00007ffb`f9f5365e eb1e            jmp     ConsoleApp2!C.Main+0x8e (00007ffb`f9f5367e)
+00007ffb`f9f53660 eb15            jmp     ConsoleApp2!C.Main+0x87 (00007ffb`f9f53677)
+00007ffb`f9f53662 488b4da0        mov     rcx,qword ptr [rbp-60h]
+00007ffb`f9f53666 ff15f40c1c00    call    qword ptr [Prestub (00007ffb`fa114360)] (System.Runtime.CompilerServices.AsyncHelpers.CreateRuntimeAsyncTask(RuntimeAsyncAwaitState ByRef))
+00007ffb`f9f5366c 488945f0        mov     qword ptr [rbp-10h],rax
+00007ffb`f9f53670 e83f000000      call    ConsoleApp2!C.Main+0xc4 (00007ffb`f9f536b4) (C.Main(), mdToken: 0000000006000001)
+00007ffb`f9f53675 eb0d            jmp     ConsoleApp2!C.Main+0x94 (00007ffb`f9f53684)
+00007ffb`f9f53677 e838000000      call    ConsoleApp2!C.Main+0xc4 (00007ffb`f9f536b4) (C.Main(), mdToken: 0000000006000001)
+00007ffb`f9f5367c eb06            jmp     ConsoleApp2!C.Main+0x94 (00007ffb`f9f53684)
+00007ffb`f9f5367e e831000000      call    ConsoleApp2!C.Main+0xc4 (00007ffb`f9f536b4) (C.Main(), mdToken: 0000000006000001)
+00007ffb`f9f53683 90              nop
+00007ffb`f9f53684 488b45f0        mov     rax,qword ptr [rbp-10h]
+00007ffb`f9f53688 4881c488000000  add     rsp,88h
+00007ffb`f9f5368f 5f              pop     rdi
+00007ffb`f9f53690 5d              pop     rbp
+00007ffb`f9f53691 c3              ret
+00007ffb`f9f53692 4883ec28        sub     rsp,28h
+00007ffb`f9f53696 48894d98        mov     qword ptr [rbp-68h],rcx
+00007ffb`f9f5369a 488b4d98        mov     rcx,qword ptr [rbp-68h]
+00007ffb`f9f5369e ff15d40c1c00    call    qword ptr [Prestub (00007ffb`fa114378)] (System.Runtime.CompilerServices.AsyncHelpers.TaskFromException(System.Exception))
+00007ffb`f9f536a4 488945f0        mov     qword ptr [rbp-10h],rax
+00007ffb`f9f536a8 488d05b1ffffff  lea     rax,[ConsoleApp2!C.Main+0x70 (00007ffb`f9f53660)]
+00007ffb`f9f536af 4883c428        add     rsp,28h
+00007ffb`f9f536b3 c3              ret
+00007ffb`f9f536b4 4883ec28        sub     rsp,28h
+00007ffb`f9f536b8 488b4da0        mov     rcx,qword ptr [rbp-60h]
+00007ffb`f9f536bc ff15ce0c1c00    call    qword ptr [Prestub (00007ffb`fa114390)] (System.Runtime.CompilerServices.AsyncHelpers+RuntimeAsyncAwaitState.Pop())
+00007ffb`f9f536c2 90              nop
+00007ffb`f9f536c3 4883c428        add     rsp,28h
+00007ffb`f9f536c7 c3              ret

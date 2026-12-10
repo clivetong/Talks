@@ -4,7 +4,7 @@
 
 ## What are we covering?
 
-We're going to look at four sessions from the recent .NET Conf 2026.
+Four sessions from the recent .NET Conf 2026.
 
 ---
 
@@ -105,6 +105,44 @@ See [`code/stacktraces`](code/stacktraces) for a project that flips it on and of
 ### More info
 
 [See this article](https://blog.elmah.io/new-in-net-11-faster-asp-net-core-apis-with-runtime-async) and [this one](https://www.meziantou.net/runtime-async-benchmarks-dotnet-10-vs-dotnet-11.htm)
+
+---
+
+### And it looks odd in windbg as you get two for the price of one
+
+```csharp
+public class C
+{
+    static async Task Main()
+    {
+        var c = new C();
+        await c.M();
+    }
+    public async Task<int> M()
+    {
+        System.Diagnostics.Debugger.Break();
+        await Task.Delay(0);
+        return 42;
+    }
+}
+```
+
+---
+
+```bash
+00007FFBF9EF0000 00007ffbf9e34710   NONE 0000000000000000 System.Object.Finalize()
+00007FFBF9EF00A8 00007ffbf9e34728   NONE 0000000000000001 System.Object.ToString()
+00007FFBF9EF0DF8 00007ffbf9e34740   NONE 0000000000000002 System.Object.Equals(System.Object)
+00007FFBF9EF0E10 00007ffbf9e34798   NONE 0000000000000003 System.Object.GetHashCode()
+00007FFBFA1103F0 00007ffbfa120490    JIT 0000000000000004 C..ctor()
+00007FFBFA1102D0 00007ffbfa1203b0    JIT 0000000000000005 C.Main()
+00007FFBFA110330 00007ffbfa1203e8    JIT 0000000000000006 C.Main()
+0000000000000000 00007ffbfa120420   NONE 0000000000000007 C.M()
+00007FFBFA110408 00007ffbfa120458    JIT 0000000000000008 C.M()
+00007FFBFA1102A0 00007ffbfa1204a8    JIT 0000000000000009 C.()
+```
+
+The code for the C.Main are [here](assembly/main1.txt) and [here](assembly/main2.txt).
 
 ---
 
