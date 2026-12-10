@@ -266,6 +266,33 @@ public static string DecodeAnsi(
 
 ---
 
+```Csharp
+C:\Users\clive.tong\Documents\git\Talks\NetConf2026\code\unsafe [main ≡ +2 ~1 -0 !]> head -9 .\Program.cs | tail -1
+    public unsafe static string DecodeAnsi(ReadOnlySpan<byte> bytes)    
+C:\Users\clive.tong\Documents\git\Talks\NetConf2026\code\unsafe [main ≡ +2 ~0 -0 !]> tail -14 .\Program.cs
+        if (bytes.IsEmpty)                 // check part of the obligation
+            return string.Empty;
+
+        // "I have met the obligations of the call below"
+        //unsafe
+        {
+            fixed (byte* ptr = bytes)      // pointer is valid and pinned
+            {
+                return PtrToStringAnsi((IntPtr)ptr, bytes.Length); // length is bounded by the span
+            }
+        }
+    }
+
+C:\Users\clive.tong\Documents\git\Talks\NetConf2026\code\unsafe [main ≡ +2 ~0 -0 !]> dotnet build
+Restore complete (0.1s)
+  ConsoleApp2 net11.0 failed with 1 error(s) (0.2s)
+    C:\Users\clive.tong\Documents\git\Talks\NetConf2026\code\unsafe\Program.cs(19,24): error CS9362: 'C.PtrToStringAnsi(nint, int)' must be used in an unsafe context because it is marked as 'unsafe'
+
+Build failed with 1 error(s) in 0.3s
+```
+
+---
+
 ### Unsafe fields
 
 Fields can be marked unsafe too. Reading or writing one is an obligation.
