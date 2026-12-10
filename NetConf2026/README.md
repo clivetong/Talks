@@ -468,10 +468,12 @@ And telemetry should not split because of the runtime path
 
 ### Caring about size changes in your design
 
-- XML parsing
-- Resource loading
+Common costly areas wrt the trimmer
 
-- Builder patterns - hard to analyze and trim
+- XML parsing (pulls in networking and crypto)
+- Embedded Resources (localzation)
+
+- Builder patterns/broad apis - hard to analyze and trim
 - Runtime capability checks - use feature switches
 
 ---
