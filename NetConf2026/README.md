@@ -156,6 +156,12 @@ Preview in .net 11 and defaults to safe compilation
 <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
 ```
 
+In the talk they didn't mention [updated-memory-safety-rules](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-options/language?googsrc=ai-uk#enable-the-updated-memory-safety-rules)
+
+```XML
+<Features>$(Features);updated-memory-safety-rules</Features>
+```
+
 ---
 
 [Memory safety is the state of being protected from various software bugs and security vulnerabilities when dealing with memory access, such as buffer overflows and dangling pointers.](https://en.wikipedia.org/wiki/Memory_safety)
@@ -258,7 +264,43 @@ public static string DecodeAnsi(
 }
 ```
 
-ps: fields can be marked unsafe too
+---
+
+### Unsafe fields
+
+Fields can be marked unsafe too. Reading or writing one is an obligation.
+
+```csharp
+public class Buffer
+{
+    private readonly byte[] _data;
+
+    /// <safety>
+    /// Must be less than or equal to _data.Length.
+    /// </safety>
+    private unsafe int _validLength;
+
+    public Buffer(byte[] data)
+    {
+        _data = data;
+        // Safe: the length is taken from the array itself
+        unsafe { _validLength = data.Length; }
+    }
+
+    // Safe API: discharges the obligation by checking before the access
+    public ReadOnlySpan<byte> Valid
+    {
+        get
+        {
+            // The unsafe block says: "I have met the obligations of the field access"
+            unsafe { return _data.AsSpan(0, _validLength); }
+        }
+    }
+
+    // Caller must keep the invariant, so the setter requires unsafe
+    public unsafe void SetValidLength(int length) => _validLength = length;
+}
+```
 
 ---
 
