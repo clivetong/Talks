@@ -27,7 +27,7 @@ The .NET Runtime is the source of many performance and security improvements tha
 
 - make async cheaper
   - don't require a source code change
-- think using a MemoryStream 
+- think using a MemoryStream
   - async or not for my general purpose code
 
 ---
@@ -268,7 +268,7 @@ public static string DecodeAnsi(
 
 ```Csharp
 C:\Users\clive.tong\Documents\git\Talks\NetConf2026\code\unsafe [main ≡ +2 ~1 -0 !]> head -9 .\Program.cs | tail -1
-    public unsafe static string DecodeAnsi(ReadOnlySpan<byte> bytes)    
+    public unsafe static string DecodeAnsi(ReadOnlySpan<byte> bytes)
 C:\Users\clive.tong\Documents\git\Talks\NetConf2026\code\unsafe [main ≡ +2 ~0 -0 !]> tail -14 .\Program.cs
         if (bytes.IsEmpty)                 // check part of the obligation
             return string.Empty;
@@ -498,7 +498,7 @@ And telemetry should not split because of the runtime path
 Common costly areas wrt the trimmer
 
 - XML parsing (pulls in networking and crypto)
-- Embedded Resources (localzation)
+- Embedded Resources (localization)
 
 - Builder patterns/broad apis - hard to analyze and trim
 - Runtime capability checks - use feature switches
