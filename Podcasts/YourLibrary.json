@@ -62,6 +62,10 @@
     "publisher" : "Dwarkesh Patel",
     "uri" : "spotify:show:4JH4tybY1zX6e5hjCwU6gF"
   }, {
+    "name" : "Engineering Enablement by DX",
+    "publisher" : "DX",
+    "uri" : "spotify:show:3NxjyIsuxeDMQtisDqBy7D"
+  }, {
     "name" : "GOTO - The Brightest Minds in Tech",
     "publisher" : "GOTO",
     "uri" : "spotify:show:1X1lCb4auIZoQKyYiC2PYM"
@@ -90,6 +94,10 @@
     "publisher" : "Heavybit",
     "uri" : "spotify:show:7lhPtjCMMYEDHFP1HRGCG7"
   }, {
+    "name" : "In the Loop AI",
+    "publisher" : "In the Loop AI",
+    "uri" : "spotify:show:5oV29YUL8AzzwXkxEXlRMQ"
+  }, {
     "name" : "Inside Java",
     "publisher" : "David Delabassee",
     "uri" : "spotify:show:434ZpirtxvKZmW3yWICCsR"
@@ -109,10 +117,6 @@
     "name" : "Let's Talk Azure!",
     "publisher" : "Alan Armstrong & Sam Foot",
     "uri" : "spotify:show:4Ws5HtQoBszV4qwtO3MPd1"
-  }, {
-    "name" : "Limitless: An AI Podcast",
-    "publisher" : "Limitless",
-    "uri" : "spotify:show:5oV29YUL8AzzwXkxEXlRMQ"
   }, {
     "name" : "Machine Learning Street Talk (MLST)",
     "publisher" : "Machine Learning Street Talk (MLST)",
@@ -158,13 +162,17 @@
     "publisher" : "LogRocket",
     "uri" : "spotify:show:6oFuKu89C9X1wQ7bT0QEM2"
   }, {
-    "name" : "Possible",
+    "name" : "Possible with Reid Hoffman",
     "publisher" : "Reid Hoffman",
     "uri" : "spotify:show:730YpdUSNlMyPQwNnyjp4k"
   }, {
     "name" : "Postgres FM",
     "publisher" : "Nikolay Samokhvalov and Michael Christofides",
     "uri" : "spotify:show:6hF0omVFiMU22NQVGbA1eK"
+  }, {
+    "name" : "Prof G Markets",
+    "publisher" : "Prof G Media / Vox Media",
+    "uri" : "spotify:show:7syF2ry9j6nqYc656WHBA7"
   }, {
     "name" : "PyTorch Developer Podcast",
     "publisher" : "Edward Yang, Team PyTorch",
@@ -230,6 +238,10 @@
     "publisher" : "Cody Roux",
     "uri" : "spotify:show:6vEh6ZpQr1Eoeoz8TbsMKx"
   }, {
+    "name" : "The Data Exchange with Ben Lorica",
+    "publisher" : "Ben Lorica",
+    "uri" : "spotify:show:65oFWYoomwT8mLcdGkUGd0"
+  }, {
     "name" : "The Enterprise AI Show",
     "publisher" : "Massive Studios",
     "uri" : "spotify:show:2lMNZTPmS57TUZAMdJGuiM"
@@ -250,9 +262,13 @@
     "publisher" : "Steven Strogatz, Janna Levin and Quanta Magazine",
     "uri" : "spotify:show:2FoxHraQSKwxV2HgUfwLMp"
   }, {
-    "name" : "The MAD Podcast with Matt Turck",
+    "name" : "The MAD Podcast: How AI Gets Built — with Matt Turck",
     "publisher" : "Matt Turck",
     "uri" : "spotify:show:7yLATDSaFvgJG80ACcRJtq"
+  }, {
+    "name" : "The Martin Lewis Podcast",
+    "publisher" : "BBC Radio 5 Live",
+    "uri" : "spotify:show:6tsU1ycENJzlaViEw0aAQq"
   }, {
     "name" : "The Modern .NET Show",
     "publisher" : "Jamie Taylor",
@@ -294,6 +310,10 @@
     "publisher" : "Goalhanger",
     "uri" : "spotify:show:1Ysx8g1Iw42gESAtegrFaH"
   }, {
+    "name" : "The Rest Is Politics Plus",
+    "publisher" : "Goalhanger",
+    "uri" : "spotify:show:0qAw6RxXjbyAzjQNKtOVAJ"
+  }, {
     "name" : "The Rest Is Politics: US",
     "publisher" : "Goalhanger",
     "uri" : "spotify:show:1OY3nyGYqjIO4aWMW2feLy"
@@ -322,6 +342,10 @@
     "publisher" : "Sequoia Capital",
     "uri" : "spotify:show:3UrDMnInpYog0hc2QCHAXk"
   }, {
+    "name" : "Turing Post",
+    "publisher" : "Turing Post",
+    "uri" : "spotify:show:2SQxCURLX8tKzv7IarPhYM"
+  }, {
     "name" : "Two's Complement",
     "publisher" : "Ben Rady and Matt Godbolt",
     "uri" : "spotify:show:52irDllU36Y3mOBbBIxyNd"
@@ -338,18 +362,12 @@
     "publisher" : "Y Combinator",
     "uri" : "spotify:show:1tgqafxZAB0Bjd8nkwVtE4"
   }, {
+    "name" : "aboutlogic",
+    "publisher" : "Deniz Sarikaya, Thorsten Altenkirch",
+    "uri" : "spotify:show:6BMaT84uE4W5lYSr5Y6z05"
+  }, {
     "name" : "no dogma podcast",
     "publisher" : "Bryan Hogan",
     "uri" : "spotify:show:6griBeHq63dVJ1xHv52tQe"
-  } ],
-  "episodes" : [ ],
-  "bannedTracks" : [ ],
-  "artists" : [ ],
-  "bannedArtists" : [ ],
-  "pageMatch" : [ ],
-  "kallaxes" : [ ],
-  "other" : [ ],
-  "parentAllowedTracks" : [ ],
-  "parentAllowedArtists" : [ ],
-  "podcastChapters" : [ ]
+  } ]
 }
